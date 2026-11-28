@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Nguyễn Văn A</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 25px;
+            max-width: 800px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cover {
+            height: 180px;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            position: relative;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            position: absolute;
+            bottom: -75px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .profile-body {
+            padding: 90px 40px 40px;
+            text-align: center;
+        }
+
+        .name {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .title {
+            color: #764ba2;
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .bio {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #f0f0f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #764ba2;
+            font-size: 1.2em;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social a:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 15px;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8em;
+            color: #764ba2;
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        .skills {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .skills h4 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .skill {
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        .skill-bar {
+            height: 10px;
+            background: #e8e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            width: 0;
+            transition: width 1.5s ease;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #764ba2;
+            border: 2px solid #764ba2;
+        }
+
+        .btn-outline:hover {
+            background: #764ba2;
+            color: white;
+        }
+
+        @media (max-width: 500px) {
+            .profile-body { padding: 90px 20px 30px; }
+            .name { font-size: 1.5em; }
+            .stats { grid-template-columns: 1fr; gap: 10px; }
+            .stat-item { display: flex; justify-content: space-between; align-items: center; }
+            .stat-item h3 { font-size: 1.3em; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-card">
+        <div class="cover">
+            <div class="avatar">👨‍💻</div>
+        </div>
+
+        <div class="profile-body">
+            <h1 class="name">Nguyễn Văn A</h1>
+            <p class="title">Full Stack Developer</p>
+            <p class="bio">
+                Đam mê lập trình và tạo ra những sản phẩm công nghệ tuyệt vời. 
+                Yêu thích chia sẻ kiến thức và học hỏi những điều mới mỗi ngày. 🚀
+            </p>
+
+            <div class="social">
+                <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" title="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Dự án</p>
+                </div>
+                <div class="stat-item">
+                    <h3>5+</h3>
+                    <p>Năm kinh nghiệm</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100+</h3>
+                    <p>Khách hàng</p>
+                </div>
+            </div>
+
+            <div class="skills">
+                <h4>💡 Kỹ năng</h4>
+                <div class="skill">
+                    <div class="skill-name"><span>HTML/CSS</span><span>95%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" data-width="95%"></div></div>
+                </div>
+                <div class="skill">
+                    <div class="skill-name"><span>JavaScript</span><span>90%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" data-width="90%"></div></div>
+                </div>
+                <div class="skill">
+                    <div class="skill-name"><span>React / Node.js</span><span>85%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" data-width="85%"></div></div>
+                </div>
+                <div class="skill">
+                    <div class="skill-name"><span>Python</span><span>80%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" data-width="80%"></div></div>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn btn-primary" onclick="contact()">📧 Liên Hệ</button>
+                <button class="btn btn-outline" onclick="downloadCV()">📄 Tải CV</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hiệu ứng thanh kỹ năng
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelectorAll('.skill-progress').forEach(bar => {
+                    bar.style.width = bar.dataset.width;
+                });
+            }, 300);
+        });
+
+        function contact() {
+            alert('📧 Email: nguyenvana@example.com\n📱 SĐT: 0123 456 789');
+        }
+
+        function downloadCV() {
+            alert('📄 Đang tải CV... (Demo)');
+        }
+    </script>
+</body>
+</html>
